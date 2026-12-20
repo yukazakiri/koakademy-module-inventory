@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Inventory\Models;
 
+use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -69,6 +70,7 @@ final class InventoryBorrowing extends Model
      * @var list<string>
      */
     protected $fillable = [
+        'school_id',
         'product_id',
         'quantity_borrowed',
         'borrower_name',
@@ -152,6 +154,7 @@ final class InventoryBorrowing extends Model
     protected function casts(): array
     {
         return [
+            'school_id' => 'integer',
             'quantity_borrowed' => 'integer',
             'quantity_returned' => 'integer',
             'quantity_returned_good' => 'integer',

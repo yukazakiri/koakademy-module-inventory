@@ -116,3 +116,18 @@ Submit the public repository to Packagist and verify that version is visible.
 The registry proposes a separately reviewed, signed catalog update. A catalog entry
 does not update a running school image: the application must commit its Composer
 lockfile and deploy a new build. Tags have not been published by this proposal.
+
+
+## MCP & AI Agent Support
+
+When installed inside a KoAkademy host with `laravel/mcp` enabled, this module dynamically registers school-scoped Admin/IT MCP primitives with strict network-credential redaction:
+
+- **Tools (prefix `inventory-`):**
+  - `inventory-search-catalog-tool` (`#[IsReadOnly]`) — search products/equipment by SKU, barcode, item type, location, low-stock, or borrowable status.
+  - `inventory-alerts-and-ledger-tool` (`#[IsReadOnly]`) — low-stock alerts, pending stock amendments, and ledger history.
+  - `inventory-manage-stock-tool` (`#[ReadOnlyActions(['preview_adjustment'])]`) — preview and apply good/defective stock deltas (`confirm=true`).
+  - `inventory-manage-borrowings-tool` (`#[ReadOnlyActions(['list', 'overdue'])]`) — inspect active/overdue borrowings, issue equipment, and record returns (`confirm=true`).
+- **Resource:** `module://inventory/status`.
+- **Prompt:** `inventory-audit-prompt`.
+- **Skill:** `resources/mcp/skills/inventory-management/SKILL.md`.
+- **Security Guarantee:** `wifi_ssid`, `wifi_password`, `login_username`, `login_password`, and `ip_address` are permanently omitted from MCP responses and registered in `mcp.redact_keys`.
