@@ -15,7 +15,36 @@
         "laravel": "^13.0",
         "filament": "^5.0"
     },
-    "keywords": [],
+    "keywords": [
+        "inventory",
+        "property",
+        "assets",
+        "borrowings"
+    ],
+    "permissions": [
+        "ViewAny:InventoryProduct",
+        "View:InventoryProduct",
+        "Create:InventoryProduct",
+        "Update:InventoryProduct",
+        "ViewAny:InventoryBorrowing",
+        "Create:InventoryBorrowing",
+        "Update:InventoryBorrowing"
+    ],
+    "mcp": {
+        "enabled_by_default": true,
+        "prefix": "inventory",
+        "skills": ["resources/mcp/skills"],
+        "redact_keys": [
+            "wifi_password",
+            "login_password",
+            "login_username",
+            "wifi_ssid",
+            "ip_address",
+            "borrower_phone",
+            "borrower_email"
+        ],
+        "instructions": "Use inventory-* tools and module://inventory/status for school-scoped equipment catalog lookup, low-stock alerts, stock ledger adjustments, and equipment borrowings. Device credentials and IP addresses are strictly redacted and never exposed."
+    },
     "priority": 0,
     "providers": [
         "Modules\\Inventory\\Providers\\InventoryServiceProvider"

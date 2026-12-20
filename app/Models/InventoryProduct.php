@@ -98,6 +98,16 @@ final class InventoryProduct extends Model
     protected $table = 'inventory_products';
 
     /**
+     * Sensitive network device credentials must never be serialized to arrays/JSON.
+     *
+     * @var list<string>
+     */
+    protected $hidden = [
+        'wifi_password',
+        'login_password',
+    ];
+
+    /**
      * @var array<string, mixed>
      */
     protected $attributes = [
@@ -112,6 +122,7 @@ final class InventoryProduct extends Model
      * @var list<string>
      */
     protected $fillable = [
+        'school_id',
         'name',
         'sku',
         'item_type',
@@ -257,6 +268,7 @@ final class InventoryProduct extends Model
     protected function casts(): array
     {
         return [
+            'school_id' => 'integer',
             'item_type' => InventoryItemType::class,
             'price' => 'decimal:2',
             'cost' => 'decimal:2',
